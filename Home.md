@@ -61,10 +61,14 @@ To configure Azure Batch service you need an active Azure subscription.
 ### Creating a Batch Service Account
 
 1. Open the [azure portal](https://portal.azure.com), and click New button.
-2. In the search bar search for Batch Service, and select the Batch Service option from the result.
+2. In the search bar search for Batch Service, and select the Batch Service option from the result.  
+[[https://github.com/p-org/PSharpBatchTesting/blob/master/resources/wiki/images/batch_service_search.png]]
 3. Click create and enter the required details. Also in this step create a new Storage Account and associate with the Batch Service before clicking create.
+[[https://github.com/p-org/PSharpBatchTesting/blob/master/resources/wiki/images/select_storage.png]]
 4. After deployment is complete, you can go to the Batch account.
 5. The overview will give you the URL and the name of the account (Which you entered when creating the account).
+[[https://github.com/p-org/PSharpBatchTesting/blob/master/resources/wiki/images/batch_account_url.png]]
 6. Go to the Keys tab and copy the Primary access key.
+[[https://github.com/p-org/PSharpBatchTesting/blob/master/resources/wiki/images/batch_account_keys.png]]
 7. You will need to Enter the account name, URL and the access key in PSharpBatchAuth.config.
 8. You can manually create the Pool from Azure Portal, or create using the PSharp Batch tester tool.
