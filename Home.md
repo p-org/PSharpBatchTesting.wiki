@@ -2,18 +2,18 @@
 PSharp batch testing is an Addon for [PSharp](https://github.com/p-org/PSharp) language. 
 
 ## Overview
-PSharp batch tester uses [Azure Batch Service](https://azure.microsoft.com/en-in/services/batch/) to run multiple PSharp tests parallely on the cloud and fetch the result. Using this tool you can run heavy testing in the cloud.
+PSharp batch tester uses [Azure Batch Service](https://azure.microsoft.com/en-in/services/batch/) to run multiple PSharp tests in parallel on the cloud and fetch the result. Using this tool you can run heavy testing in the cloud.
 
 ## Running PSharp Batch Tests
-To run Psharp batch test, you need an Azure subcription and an Azure batch service account. To learn more about creating an Azure batch service account, view the sub-heading Azure Batch Service. Once you have that, follow the steps below:
+To run Psharp batch test, you need an Azure subscription and an Azure batch service account. To learn more about creating an Azure batch service account, view the sub-heading Azure Batch Service. Once you have that, follow the steps below:
 
 1. Open the solution containing the PSharp project you need to test.
 2. Install the Microsoft.PSharp.BatchTesting nuget from here: [Microsoft.PSharp.Nuget]().
 3. Installing the Nuget will add two config files to the project.
-    * PSharpBatch.config : Contains configuration for uploading necessasary files, testing in the cloud and downloading the results.
+    * PSharpBatch.config : Contains configuration for uploading necessary files, testing in the cloud and downloading the results.
     * PSharpBatchAuth.config : authentication credentials for Azure batch account and storage account.  
 
-    (For more detials about configuration go to: [Configuring Batch Test](#Configuring-Batch-Test)).
+    (For more details about configuration go to: [Configuring Batch Test](#Configuring-Batch-Test)).
 
 4. Edit the configuration files to need and Open Nuget Package Manager Console.
 5. Run the command BatchTest in Nuget Package Manager Console to start the Batch Testing.
@@ -27,8 +27,8 @@ PSharpBatch.config has the following parameters:
 * **PoolId** : Id of the virtual machine pool in Azure batch service. If it doesn't exists already, it will be created.
 * **NumberOfNodesInPool** : Number of VMs to be added in the pool, if it is created.
 * **NodeOsFamily** : The OS version of the VMs. Should contain .Net Framework 4.6 and above (OsFamily: >=5). For more details visit [Azure Guest OS Update Matix](https://docs.microsoft.com/en-us/azure/cloud-services/cloud-services-guestos-update-matrix).
-* **JobDefaultId** : Prefix for the Job to be created for the given tests. This will be appended by timestamp.
-* **TaskDefaultId** : Prefix for the tasks created under the Job. Will be appended by JobId and timestamp.
+* **JobDefaultId** : Prefix for the Job to be created for the given tests. This will be appended by time-stamp.
+* **TaskDefaultId** : Prefix for the tasks created under the Job. Will be appended by JobId and time-stamp.
 * **BlobContainerSasExpiryHours** : Exipry time in hours for the files uploaded to storage account. After this time period, the Batch service will not be able to use the files. -1 for no expiry.
 * **PSharpBinariesFolderPath** : Path to folder containing PSharp Binaries.
 * **OutputFolderPath** : Path to folder where the output should be downloaded.
@@ -41,7 +41,7 @@ PSharpBatch.config has the following parameters:
     * **TestApplicaionPath** : Path to the application to be tested (.dll/.exe).
     * **CommandFlags** : Other flags to mention in the PSharp test command.
     * **CommandName** : A name to command to distinguish between different tasks.
-    * **SchedulingStratergy** : Scheduling statergy to run the test. Equivalent to /sch: flag in Psharp test command.
+    * **SchedulingStratergy** : Scheduling stratergy to run the test. Equivalent to /sch: flag in Psharp test command.
 
 
 ### Configuring PSharpBatch.Auth.config
@@ -53,3 +53,18 @@ PSharpBatchAuth.config has the following parameters:
 * **BatchAccountUrl** : URL of the Azure Batch Service Account.
 * **StorageAccountName** : Name of the Storage Account linked with the Azure Batch Service Account.
 * **StorageAccountKey** : Account Key (Primary/Secondary) of the above mentioned Storage Account.
+
+## Configuring Azure Batch Service
+
+To configure Azure Batch service you need an active Azure subscription.
+
+### Creating a Batch Service Account
+
+1. Open the [azure portal](https://portal.azure.com), and click New button.
+2. In the search bar search for Batch Service, and select the Batch Service option from the result.
+3. Click create and enter the required details. Also in this step create a new Storage Account and associate with the Batch Service before clicking create.
+4. After deployment is complete, you can go to the Batch account.
+5. The overview will give you the URL and the name of the account (Which you entered when creating the account).
+6. Go to the Keys tab and copy the Primary access key.
+7. You will need to Enter the account name, URL and the access key in PSharpBatchAuth.config.
+8. You can manually create the Pool from Azure Portal, or create using the PSharp Batch tester tool.
