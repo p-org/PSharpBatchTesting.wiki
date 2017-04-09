@@ -35,14 +35,14 @@ PSharpBatch.config has the following parameters:
 * **TaskWaitHours** : Waiting time in hours for the test to complete. Post this time, the unfinished tasks will be terminated.
 * **DeleteJobAfterDone** : (true/false) Whether to delete the Batch-service job after it is complete.
 * **DeleteContainerAfterDone** : (true/false) Whether to delete the storage account containers after the tests are complete.
-* **Tests** : The batch tester can run multiple tests consisting of many commands. Use the <Test> tag to add multiple test commands.
-* **Commands** : PSharp test commands to run in cloud. You cna specify multiple commands via &lt;command&gt; tag.
-    * **NumberOfParallelTasks** : Number of parallel tasks to run. Equivalent to /parallel: flag in PSharp test command.
-    * **IterationsPerTask** : Number of iterations per task. Equivalent to /i: flag in PSharp test command.
-    * **TestApplicaionPath** : Path to the application to be tested (.dll/.exe).
-    * **CommandFlags** : Other flags to mention in the PSharp test command.
-    * **CommandName** : A name to command to distinguish between different tasks.
-    * **SchedulingStratergy** : Scheduling stratergy to run the test. Equivalent to /sch: flag in Psharp test command.
+* **Tests** : The batch tester can run multiple tests consisting of many commands. Use the **&lt;Test&gt;** tag to add multiple tests.
+    * **ApplicationPath** - Path to the binary to be tested (.dll/.exe).
+    * **Command** :  Tests commands to run in cloud. You can have multiple commands under a single **&lt;Test&gt;** tag.
+        * **NumberOfParallelTasks** : Number of parallel tasks to run. Equivalent to /parallel: flag in PSharp test command.
+        * **IterationsPerTask** : Number of iterations per task. Equivalent to /i: flag in PSharp test command.
+        * **CommandFlags** : Other flags to mention in the PSharp test command.
+        * **CommandName** : A name to command to distinguish between different tasks.
+        * **SchedulingStratergy** : Scheduling stratergy to run the test. Equivalent to /sch: flag in Psharp test command.
 
 
 ### Configuring PSharpBatch.Auth.config
