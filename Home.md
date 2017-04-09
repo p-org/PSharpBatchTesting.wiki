@@ -22,7 +22,7 @@ To run Psharp batch test, you need an Azure subscription and an Azure batch serv
 
 ### Configuring PSharpBatch.config
 
-PSharpBatch.config has the following parameters:  
+PSharpBatch.config has the following parameters:  (you can find a sample config file [here](https://github.com/p-org/PSharpBatchTesting/blob/master/PSharpBatchTestCommon/PSharpBatch.config))
 
 * **PoolId** : Id of the virtual machine pool in Azure batch service. If it doesn't exists already, it will be created.
 * **NumberOfNodesInPool** : Number of VMs to be added in the pool, if it is created.
