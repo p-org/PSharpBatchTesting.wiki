@@ -22,7 +22,9 @@ To run Psharp batch test, you need an Azure subscription and an Azure batch serv
 
 ### Configuring PSharpBatch.config
 
-PSharpBatch.config has the following parameters:  (you can find a sample config file [here](https://github.com/p-org/PSharpBatchTesting/blob/master/PSharpBatchTestCommon/PSharpBatch.config))
+Sample config file can be found [here](https://github.com/p-org/PSharpBatchTesting/blob/master/PSharpBatchTestCommon/PSharpBatch.config)
+
+PSharpBatch.config has the following parameters:  
 
 * **PoolId** : Id of the virtual machine pool in Azure batch service. If it doesn't exists already, it will be created.
 * **NumberOfNodesInPool** : Number of VMs to be added in the pool, if it is created.
@@ -35,17 +37,18 @@ PSharpBatch.config has the following parameters:  (you can find a sample config 
 * **TaskWaitHours** : Waiting time in hours for the test to complete. Post this time, the unfinished tasks will be terminated.
 * **DeleteJobAfterDone** : (true/false) Whether to delete the Batch-service job after it is complete.
 * **DeleteContainerAfterDone** : (true/false) Whether to delete the storage account containers after the tests are complete.
+* **RunLocally** : (true/false) If enabled, will run the test locally instead of the cloud.
 * **Tests** : The batch tester can run multiple tests consisting of many commands. Use the **&lt;Test&gt;** tag to add multiple tests.
+    * **Name**(attribute)(optional) - Path to the binary to be tested (.dll/.exe).
     * **ApplicationPath** - Path to the binary to be tested (.dll/.exe).
     * **Command** :  Tests commands to run in cloud. You can have multiple commands under a single **&lt;Test&gt;** tag.
-        * **NumberOfParallelTasks** : Number of parallel tasks to run. Equivalent to /parallel: flag in PSharp test command.
-        * **IterationsPerTask** : Number of iterations per task. Equivalent to /i: flag in PSharp test command.
-        * **CommandFlags** : Other flags to mention in the PSharp test command.
-        * **CommandName** : A name to command to distinguish between different tasks.
-        * **SchedulingStratergy** : Scheduling stratergy to run the test. Equivalent to /sch: flag in Psharp test command.
+        * **CommandName**(attribute) : A name to command to distinguish between different tasks.
+        * **Flags**(attribute) : Flags / arguments for the test command. Requires iterations flag (/i) and parallel flag (/parallel).
 
 
 ### Configuring PSharpBatch.Auth.config
+
+Sample Auth config file can be found [here](https://github.com/p-org/PSharpBatchTesting/blob/master/PSharpBatchTestCommon/PSharpBatchAuth.config)
 
 PSharpBatchAuth.config has the following parameters:
 
