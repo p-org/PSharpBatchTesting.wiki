@@ -31,7 +31,7 @@ PSharpBatch.config has the following parameters:
 * **NodeOsFamily** : The OS version of the VMs. Should contain .Net Framework 4.6 and above (OsFamily: >=5). For more details visit [Azure Guest OS Update Matix](https://docs.microsoft.com/en-us/azure/cloud-services/cloud-services-guestos-update-matrix).
 * **JobDefaultId** : Prefix for the Job to be created for the given tests. This will be appended by time-stamp.
 * **TaskDefaultId** : Prefix for the tasks created under the Job. Will be appended by JobId and time-stamp.
-* **BlobContainerSasExpiryHours** : Exipry time in hours for the files uploaded to storage account. After this time period, the Batch service will not be able to use the files. -1 for no expiry.
+* **BlobContainerSasExpiryHours** (_deprecated_) : Exipry time in hours for the files uploaded to storage account. After this time period, the Batch service will not be able to use the files. -1 for no expiry.
 * **PSharpBinariesFolderPath** : Path to folder containing PSharp Binaries.
 * **OutputFolderPath** : Path to folder where the output should be downloaded.
 * **TaskWaitHours** : Waiting time in hours for the test to complete. Post this time, the unfinished tasks will be terminated.
