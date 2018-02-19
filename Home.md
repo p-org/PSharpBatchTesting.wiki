@@ -18,6 +18,12 @@ To run Psharp batch test, you need an Azure subscription and an Azure batch serv
 4. Edit the configuration files to need and Open Nuget Package Manager Console.
 5. Run the command BatchTest in Nuget Package Manager Console to start the Batch Testing.
 
+## Command Line Arguments
+1. /config:<filename>  :  Path to PSharpBatch config file.
+2. /auth:<filename>  :  Path to PSharpBatchAuth config file.
+3. /monitor  :  If /psbatch flag is provided, monitor existing job. If not, run new job and monitor.
+4. /psbatch:<filename>  :  Cache file to help monitoring existing azure job.
+
 ## Configuring Batch Test
 
 ### Configuring PSharpBatch.config
@@ -28,7 +34,9 @@ PSharpBatch.config has the following parameters:
 
 * **PoolId** : Id of the virtual machine pool in Azure batch service. If it doesn't exists already, it will be created.
 * **NumberOfNodesInPool** : Number of VMs to be added in the pool, if it is created.
-* **NodeOsFamily** : The OS version of the VMs. Should contain .Net Framework 4.6 and above (OsFamily: >=5). For more details visit [Azure Guest OS Update Matix](https://docs.microsoft.com/en-us/azure/cloud-services/cloud-services-guestos-update-matrix).
+* **NodeOsFamily** : The OS version of the VMs. Should contain .Net Framework 4.6 and above (OsFamily: >=5). For more details visit: [Azure Guest OS Update Matix](https://docs.microsoft.com/en-us/azure/cloud-services/cloud-services-guestos-update-matrix).
+* **NodeMaxConcurrentTasks** : Maximum number of concurrent tasks per node (default:1).
+* **NodeVirtualMachineSize** : Size of each virtual machine. For more details on virtual machine sizes visit: [Virtual Machine Sizes](https://docs.microsoft.com/en-us/azure/cloud-services/cloud-services-sizes-specs)
 * **JobDefaultId** : Prefix for the Job to be created for the given tests. This will be appended by time-stamp.
 * **TaskDefaultId** : Prefix for the tasks created under the Job. Will be appended by JobId and time-stamp.
 * **BlobContainerSasExpiryHours** (_deprecated_) : Exipry time in hours for the files uploaded to storage account. After this time period, the Batch service will not be able to use the files. -1 for no expiry.
@@ -37,6 +45,7 @@ PSharpBatch.config has the following parameters:
 * **TaskWaitHours** : Waiting time in hours for the test to complete. Post this time, the unfinished tasks will be terminated.
 * **DeleteJobAfterDone** : (true/false) Whether to delete the Batch-service job after it is complete.
 * **DeleteContainerAfterDone** : (true/false) Whether to delete the storage account containers after the tests are complete.
+* **DeletePoolAfterDone** : (true/false) Whether to delete the Azure Pool after job is complete.
 * **RunLocally** : (true/false) If enabled, will run the test locally instead of the cloud.
 * **Tests** : The batch tester can run multiple tests consisting of many commands. Use the **&lt;Test&gt;** tag to add multiple tests.
     * **Name**(attribute)(optional) - Path to the binary to be tested (.dll/.exe).
