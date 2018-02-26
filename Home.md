@@ -19,10 +19,10 @@ To run Psharp batch test, you need an Azure subscription and an Azure batch serv
 5. Run the command BatchTest in Nuget Package Manager Console to start the Batch Testing.
 
 ## Command Line Arguments
-1. /config:<filename>  :  Path to PSharpBatch config file.
-2. /auth:<filename>  :  Path to PSharpBatchAuth config file.
-3. /monitor  :  If /psbatch flag is provided, monitor existing job. If not, run new job and monitor.
-4. /psbatch:<filename>  :  Cache file to help monitoring existing azure job.
+1. `/config:<filename>`  :  Path to PSharpBatch config file.
+2. `/auth:<filename>`  :  Path to PSharpBatchAuth config file.
+3. `/monitor`  :  If /psbatch flag is provided, monitor existing job. If not, run new job and monitor.
+4. `/psbatch:<filename>`  :  Cache file to help monitoring existing azure job.
 
 ## Configuring Batch Test
 
